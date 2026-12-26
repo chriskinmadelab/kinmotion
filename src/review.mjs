@@ -1,5 +1,6 @@
 // Optional diagnostics. The renderer does not need Python, NumPy or ffprobe.
 import { execFile } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { copyFile, mkdir, readFile, readdir, rename, stat, unlink, writeFile } from 'node:fs/promises'
 import { basename, delimiter, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
@@ -43,7 +44,7 @@ async function tools(media) {
     const key = Object.keys(env).find(k => k.toUpperCase() === 'PATH') ?? 'PATH'
     env[key] = [resolve(env.CINETIC_BIN), env[key]].filter(Boolean).join(delimiter)
   }
-  const python = env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
+  const python = reviewPython()
   const options = { env, windowsHide: true, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }
   const call = (cmd, ...args) => run(cmd, args, options)
   try {
@@ -64,6 +65,13 @@ async function tools(media) {
       '-show_entries', 'stream=duration,nb_frames', '-of', 'json', file),
     execute: (name, ...args) => call(python, script(name), ...args)
   }
+}
+
+export const venvPython = resolve(import.meta.dirname, '../.venv-cinetic',
+  process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python')
+export function reviewPython() {
+  return process.env.PYTHON || (existsSync(venvPython) ? venvPython :
+    process.platform === 'win32' ? 'python' : 'python3')
 }
 
 /** Rehearse a Cinetic edit map before committing to a render. */

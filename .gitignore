@@ -1,4 +1,6 @@
 node_modules/
+.venv-cinetic/
+skills/kinmotion/scripts/engine.local.json
 out/
 tmp/
 *.log

@@ -4,7 +4,7 @@
 
 - **Existing studio** — Read its build scripts and identify the approved scene, locked dependencies and safe preview command. Use the existing renderer for edits. Feed any local MP4 to Kinmotion's comparison or review tools. Keep scheduled jobs and publishing workers idle during a local test.
 - **Kinmotion project** — Use the project's pinned CLI. In a trusted Kinmotion checkout with dependencies installed, substitute `node bin/kinmotion.mjs` for `kinmotion` below. The film in `examples/signal/film.mjs` is a working starting point for the API.
-- **Skill only** — These instructions travel independently of the engine. Look for an existing installation or the project's documented setup. Avoid fetching an unrelated package based on the command name. If the engine is unavailable, the storyboard, motion study and source review still apply.
+- **Skill only** — Follow [first use](setup.md) to locate or install the engine and verify an audiovisual render. If installation is blocked, continue with the storyboard, motion study and source review. Report any render that remains unverified.
 
 ## Make a shot test
 

@@ -27,6 +27,8 @@
     "package-lock.json"
   ],
   "scripts": {
+    "setup": "node skills/kinmotion/scripts/setup.mjs",
+    "doctor": "node skills/kinmotion/scripts/setup.mjs --check",
     "test": "node --test tests/*.test.mjs",
     "demo": "node bin/kinmotion.mjs render examples/signal/film.mjs",
     "sheet": "node bin/kinmotion.mjs sheet examples/signal/film.mjs"

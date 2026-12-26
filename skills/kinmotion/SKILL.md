@@ -1,9 +1,18 @@
 ---
 name: kinmotion
-description: "Direct, storyboard, build or revise animated films in code. Use for motion design, kinetic type, animated product demos, procedural characters, timed transitions, multilingual cuts and visual QA of rendered clips. Works with Kinmotion or an existing code-based studio. Skip routine video conversion and unrelated web UI work."
+description: "Install, verify and use Kinmotion for animated films in code. Use for first-time setup, motion design, kinetic type, product demos, timed transitions, multilingual cuts and visual QA. Works with existing studios. Skip routine video conversion and unrelated web UI work."
 ---
 
 # Kinmotion
+
+## First use
+
+When asked to install Kinmotion or make a film, handle setup yourself. Follow the [first-run guide](references/setup.md). Resolve paths relative to this skill folder. For a concept or a question, skip installation.
+
+1. Prefer the trusted engine pinned by the project. Otherwise try `node "<skill>/scripts/setup.mjs" --check` once per environment. Skip repeated checks in an already verified session.
+2. For a fresh install or a missing engine, run `node "<skill>/scripts/setup.mjs"` with the user's authorization. This works from a standalone skill copy. If only this Markdown file is available, get the full repository from https://github.com/chriskinmadelab/kinmotion and follow its AGENTS.md. Avoid unrelated registry packages.
+3. Resolve missing prerequisites and retry. Confirm a decoded H.264 and AAC test before claiming the engine works. Check optional Cinetic separately. Keep the engine outside the film project unless it is already pinned there.
+4. Use `node "<skill>/scripts/kinmotion.mjs"` or the verified checkout CLI right away. Keep all film assets and outputs in the user's project. Continue with the brief in the same session. If the brief is missing, ask for the idea.
 
 ## Find the right starting point
 

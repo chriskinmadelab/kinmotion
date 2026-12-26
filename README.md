@@ -2,6 +2,14 @@
 
 **Motion design for agents.** Write a scene in JavaScript, draw any frame at any time and export a local MP4. Bring your own art direction, type, characters and sound.
 
+## Give this link to your agent
+
+> Install Kinmotion from https://github.com/chriskinmadelab/kinmotion and verify it on my machine. Then make a short film from my brief using my project's style.
+
+Use an agent with terminal, file and network access. [Agents start here](AGENTS.md). The agent handles prerequisites, runs a real one-second test with sound and continues with your brief. Your environment may ask permission to install software. No Kinmotion account or API key is required.
+
+**En français** — « Installe https://github.com/chriskinmadelab/kinmotion, vérifie que le rendu fonctionne et réalise ma vidéo à partir de cette idée… »
+
 **[▶ Watch Lift-off · 24 seconds](https://chriskinmadelab.github.io/kinmotion/)** · [English](https://chriskinmadelab.github.io/kinmotion/?lang=en) · [Français](https://chriskinmadelab.github.io/kinmotion/?lang=fr)
 
 [![Watch Lift-off, the Kinmotion launch film. A rocket flies past a ringed planet.](media/lift-off.jpg)](https://chriskinmadelab.github.io/kinmotion/)
@@ -15,7 +23,7 @@ Use Node.js 22.18+ and npm. Windows x64 gets an FFmpeg binary through npm. On ma
 ```sh
 git clone https://github.com/chriskinmadelab/kinmotion.git
 cd kinmotion
-npm ci --ignore-scripts
+npm run setup
 npm run sheet
 npm run demo
 ```
@@ -35,7 +43,19 @@ These commands render **Signal**, the ten-second example included in the reposit
 
 Give your coding agent [the skill](skills/kinmotion/SKILL.md) and the project folder. Any agent that can read files and run Node can use the CLI. Agents with native skill discovery can use the full `skills/kinmotion/` directory, including its references.
 
-To install a personal copy for Codex, run `node bin/install-skill.mjs` after setup. It adds a skill under `$CODEX_HOME/skills` or `~/.codex/skills` with a launcher pointing back to this checkout. Keep the checkout in place. If you set CINETIC_BIN at installation, the launcher remembers that local FFmpeg directory as a default. To choose another agent's skills directory, supply its parent path as the first argument. The installer will not overwrite a skill. A standalone copy of the skill provides guidance without installing the engine.
+From a trusted checkout, pick the command for your agent. Each setup verifies a short H.264/AAC render. A working installation is reused.
+
+| Goal | Command |
+| --- | --- |
+| Use the CLI without changing an agent profile | `npm run setup` |
+| Install for Codex | `npm run setup -- --install-skill` |
+| Install for another agent that reads SKILL.md | `npm run setup -- --skills-dir "/path/to/skills"` |
+| Check an existing installation without downloading anything | `npm run doctor` |
+| Prepare and test optional Cinetic review | `npm run setup -- --review` |
+
+Copied only the skill folder? Run `node scripts/setup.mjs` **from that folder**. It finds a trusted checkout using `KINMOTION_HOME` or its saved location. Otherwise it clones the official repository into `~/.local/share/kinmotion` on first use. Opening the guide or invoking the CLI alone triggers no installation.
+
+Keep the checkout in place. Codex uses `$CODEX_HOME/skills/kinmotion` or `~/.codex/skills/kinmotion`. Setup preserves existing skills and local edits. See the [first-run guide](skills/kinmotion/references/setup.md) for missing tools, offline use and recovery.
 
 Try asking your agent
 
