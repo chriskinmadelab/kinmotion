@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF7E7">
+  <meta name="color-scheme" content="light">
+  <title>Kinmotion · Motion design for agents</title>
+  <meta name="description" content="Watch Kinmotion turn a dot into a rocket in 24 seconds. An open-source animation studio for coding agents. Available in English and French.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kinmotion · Motion design for agents">
+  <meta property="og:description" content="A 24-second launch film made with Kinmotion. Watch in English or French.">
+  <meta property="og:url" content="https://chriskinmadelab.github.io/kinmotion/">
+  <meta property="og:image" content="https://chriskinmadelab.github.io/kinmotion/poster-en.jpg">
+  <meta property="og:image:alt" content="Kinmotion rocket flying past a ringed planet">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://chriskinmadelab.github.io/kinmotion/">
+  <style>
+    @font-face {
+      font-family: Space;
+      font-style: normal;
+      font-weight: 700;
+      src: url("space.woff2") format("woff2");
+      font-display: swap;
+    }
+    :root {
+      --paper: #fff7e7;
+      --ink: #151636;
+      --blue: #5055ff;
+      --red: #ff4b31;
+      --sun: #ffd436;
+      color: var(--ink);
+      background: var(--paper);
+      font: 700 100%/1.35 Space, Arial, sans-serif;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0 }
+    main {
+      width: min(1240px, 92%);
+      max-width: max(720px, calc((100svh - 248px) * 1.77778));
+      margin: clamp(24px, 3svh, 52px) auto;
+    }
+    header, h1, footer, [role="group"], summary, footer a {
+      display: flex;
+      align-items: center;
+    }
+    header, footer { justify-content: space-between; gap: 16px }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.75rem);
+      letter-spacing: -.065em;
+      margin: 0;
+      line-height: 1;
+      gap: .21em;
+    }
+    h1 svg { width: .99em; height: .99em }
+    [role="group"] {
+      padding: 3px;
+      border: 2px solid;
+      border-radius: 50px;
+    }
+    button {
+      font: inherit;
+      border: none;
+      background: none;
+      color: inherit;
+      min-width: 46px;
+      height: 38px;
+      border-radius: 50px;
+    }
+    button[aria-pressed="true"] { color: var(--paper); background: var(--ink) }
+    button[aria-pressed="false"]:hover { background: var(--sun) }
+    a, summary, button { cursor: pointer }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+    #intro {
+      font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+      line-height: 1.22;
+      letter-spacing: -.033em;
+      margin: 10px 0 22px;
+      text-wrap: balance;
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 5px var(--ink);
+    }
+    video:fullscreen { border: none; border-radius: 0 }
+    footer {
+      align-items: baseline;
+      margin-top: 21px;
+      font-size: 1.05rem;
+      letter-spacing: -.025em;
+    }
+    a { color: inherit }
+    footer a { white-space: nowrap; text-decoration: none }
+    summary, footer a { width: fit-content; gap: 9px; padding: 8px 0 }
+    a:hover, summary:hover { text-decoration: underline; text-underline-offset: .22em }
+    summary { list-style: none }
+    summary::-webkit-details-marker { display: none }
+    summary svg { color: var(--blue) }
+    details[open] summary svg { transform: rotate(45deg) }
+    details p { margin: 4px 0 0; max-width: 64ch; line-height: 1.5 }
+    footer a svg { background: var(--sun); border-radius: 50%; padding: 5px }
+    ::selection { color: var(--ink); background: var(--sun) }
+    @media (max-width: 640px) {
+      main { width: 92% }
+      header { gap: 8px }
+      h1 { font-size: clamp(1.7rem, 8.5vw, 2.4rem) }
+      button { min-width: 39px; height: 35px; font-size: .9rem }
+      #intro { margin: 16px 0 20px; max-width: 28ch }
+      video { border-radius: 9px }
+      footer { font-size: .97rem; margin-top: 14px; gap: 6px; flex-wrap: wrap }
+      footer a, summary { gap: 6px }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      main { width: min(92%, calc((100svh - 88px) * 1.77778)); margin: 10px auto }
+      h1 { font-size: 1.7rem }
+      #intro { font-size: 1rem; margin: 3px 0 8px; max-width: none }
+      button { height: 30px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>
+        <svg viewBox="-100 -100 200 200" aria-hidden="true" fill="currentColor">
+          <rect x="-94" y="-94" width="56" height="188" rx="28"/>
+          <path d="M-64 17 L-19 -20 L72 49 C102 74 69 117 38 95Z"/>
+          <path fill="var(--blue)" d="M-81 -11 L-10 -65 C18 -86 55 -47 24 -20 L-74 55 C-96 54 -106 10 -81 -11Z"/>
+          <circle fill="var(--red)" cx="69" cy="-70" r="27"/>
+        </svg>
+        Kinmotion
+      </h1>
+      <div role="group" id="languages" aria-label="Film language">
+        <button type="button" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+        <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      </div>
+    </header>
+    <p id="intro">Create animated films with your coding agent.</p>
+    <video id="film" controls playsinline preload="metadata" aria-describedby="description" aria-label="Introducing Kinmotion"></video>
+    <p id="failure" hidden role="alert"><a id="direct" href="kinmotion-en.mp4">Open the MP4</a></p>
+    <noscript>
+      <p><a lang="fr" href="kinmotion-fr.mp4">Voir le film en français</a> · <a href="kinmotion-en.mp4">Watch in English</a></p>
+    </noscript>
+    <footer>
+      <details>
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 10H17 M10 3V17"/>
+          </svg>
+          <span id="label">Film transcript</span>
+        </summary>
+        <p id="description">We ask a coding agent to turn a dot into a rocket. We change the speed in the code and the rocket accelerates. We inspect a single frame and recompose the flight for three formats. This film was made with Kinmotion.</p>
+      </details>
+      <a href="https://github.com/chriskinmadelab/kinmotion">
+        <span id="source">Code on GitHub</span>
+        <svg width="26" height="26" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.5" fill="none" aria-hidden="true">
+          <path d="M3 17 16 4 M4 4H16V16"/>
+        </svg>
+      </a>
+    </footer>
+  </main>
+  <script>
+    const film = document.querySelector('#film')
+    const languages = document.querySelector('#languages')
+    const direct = document.querySelector('#direct')
+    const failure = document.querySelector('#failure')
+    const buttons = [...languages.querySelectorAll('button')]
+    const french = {
+      title: 'Kinmotion · Le motion design pour les agents',
+      group: 'Langue du film',
+      name: 'Présentation de Kinmotion',
+      intro: 'Crée des films d’animation avec ton agent de code.',
+      label: 'Transcription',
+      description: 'On demande à un agent de code de transformer un point en fusée. On modifie la vitesse dans le code et la fusée accélère. On examine une image précise du vol, puis on recompose la scène pour trois formats. Ce film a été réalisé avec Kinmotion.',
+      source: 'Code sur GitHub',
+      direct: 'Ouvrir le fichier MP4'
+    }
+    const english = {
+      title: document.title,
+      group: languages.getAttribute('aria-label'),
+      name: film.getAttribute('aria-label')
+    }
+    for (const id of ['intro', 'label', 'description', 'source', 'direct']) {
+      english[id] = document.getElementById(id).textContent
+    }
+    let active
+    let pendingTime = 0
+    let generation = 0
+    function choose(lang, updateAddress = false) {
+      if (active === lang) return
+      active = lang
+      const current = ++generation
+      const copy = lang === 'fr' ? french : english
+      const wasPlaying = !film.paused && !film.ended
+      const rate = film.playbackRate
+      if (film.readyState >= 1) pendingTime = film.currentTime
+      document.documentElement.lang = lang
+      document.title = copy.title
+      languages.setAttribute('aria-label', copy.group)
+      film.setAttribute('aria-label', copy.name)
+      for (const id of ['intro', 'label', 'description', 'source', 'direct']) {
+        document.getElementById(id).textContent = copy[id]
+      }
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.lang === lang))
+      failure.hidden = true
+      film.pause()
+      direct.href = 'kinmotion-' + lang + '.mp4'
+      film.poster = 'poster-' + lang + '.jpg'
+      film.src = direct.href
+      film.addEventListener('loadedmetadata', () => {
+        if (current !== generation) return
+        if (pendingTime > 0) film.currentTime = Math.min(pendingTime, film.duration)
+        film.playbackRate = rate
+      }, { once: true })
+      if (wasPlaying) film.play().catch(() => {
+        if (current === generation && film.error) failure.hidden = false
+      })
+      if (updateAddress) {
+        const url = new URL(location.href)
+        url.searchParams.set('lang', lang)
+        // A file viewer may disallow URL changes. Playback still works locally.
+        try { history.replaceState(null, '', url.href) } catch {}
+      }
+    }
+    film.addEventListener('error', () => { if (film.error) failure.hidden = false })
+    for (const button of buttons) button.addEventListener('click', () => choose(button.lang, true))
+    const requested = new URL(location.href).searchParams.get('lang')
+    choose(['fr', 'en'].includes(requested) ? requested : /^fr\b/i.test(navigator.language) ? 'fr' : 'en')
+  </script>
+</body>
+</html>
