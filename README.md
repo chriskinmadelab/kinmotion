@@ -2,9 +2,11 @@
 
 **Motion design for agents.** Write a scene in JavaScript, draw any frame at any time and export a local MP4. Bring your own art direction, type, characters and sound.
 
-[![Signal, a dot bouncing from a line into the Kinmotion mark](media/signal.gif)](https://github.com/chriskinmadelab/kinmotion/releases/download/v0.1.0/signal-landscape.mp4)
+**[▶ Watch Lift-off · 24 seconds](https://chriskinmadelab.github.io/kinmotion/)** · [English](https://chriskinmadelab.github.io/kinmotion/?lang=en) · [Français](https://chriskinmadelab.github.io/kinmotion/?lang=fr)
 
-[Watch Signal with sound](https://github.com/chriskinmadelab/kinmotion/releases/download/v0.1.0/signal-landscape.mp4) · [Square](https://github.com/chriskinmadelab/kinmotion/releases/download/v0.1.0/signal-square.mp4) · [Portrait](https://github.com/chriskinmadelab/kinmotion/releases/download/v0.1.0/signal-portrait.mp4) · [Read the scene](examples/signal/film.mjs)
+[![Watch Lift-off, the Kinmotion launch film. A rocket flies past a ringed planet.](media/lift-off.jpg)](https://chriskinmadelab.github.io/kinmotion/)
+
+“Turn this dot into a rocket.” We used Kinmotion to make its own launch film. The red dot becomes a porthole, one line of code speeds up the flight, and the scene unfolds in three formats.
 
 ## Render your first film
 
@@ -18,7 +20,16 @@ npm run sheet
 npm run demo
 ```
 
-Open `out/signal-en-1920x1080-30fps.mp4`. The ten-second example includes original foley, a local font and its license. Render the same scene in a different layout with `node bin/kinmotion.mjs render examples/signal/film.mjs --width 1080 --height 1920`.
+These commands render **Signal**, the ten-second example included in the repository. Open `out/signal-en-1920x1080-30fps.mp4`. The example includes original foley, a local font and its license. Render the same scene in a different layout with `node bin/kinmotion.mjs render examples/signal/film.mjs --width 1080 --height 1920`.
+
+<details>
+<summary>Preview Signal and download the three example renders</summary>
+
+[![Signal, a dot bouncing from a line into the Kinmotion mark](media/signal.gif)](https://github.com/chriskinmadelab/kinmotion/releases/download/v0.1.0/signal-landscape.mp4)
+
+[Landscape](https://github.com/chriskinmadelab/kinmotion/releases/download/v0.1.0/signal-landscape.mp4) · [Square](https://github.com/chriskinmadelab/kinmotion/releases/download/v0.1.0/signal-square.mp4) · [Portrait](https://github.com/chriskinmadelab/kinmotion/releases/download/v0.1.0/signal-portrait.mp4) · [Read the scene](examples/signal/film.mjs)
+
+</details>
 
 ## Work with your agent
 
