@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kinmotion"
+  short_description: "Direct, animate and review films made with code"
+  default_prompt: "Use $kinmotion to turn my brief into a short animated film with the visual identity of this project."

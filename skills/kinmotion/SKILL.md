@@ -1,0 +1,32 @@
+---
+name: kinmotion
+description: "Direct, storyboard, build or revise animated films in code. Use for motion design, kinetic type, animated product demos, procedural characters, timed transitions, multilingual cuts and visual QA of rendered clips. Works with Kinmotion or an existing code-based studio. Skip routine video conversion and unrelated web UI work."
+---
+
+# Kinmotion
+
+## Find the right starting point
+
+Read the brief, project instructions, brand assets, local render commands and latest approved cut. Use the user's language. For a revision, identify the exact cut and affected shots. Preserve the original and keep unrelated choices such as timing, voice and wording stable. Check every pose, size and language that reuses the affected drawing.
+
+- **Concept request** — Pitch a first image, one surprising transformation, a sound cue if appropriate, and the final image. Stop at the requested level of detail.
+- **Production request** — Work through an inspected render. Keep established tools, formats and source layout. See [production and CLI](references/production.md) for a new Kinmotion project, local commands and delivery checks.
+- **Review or repair** — Reproduce the issue at the reported time and adjacent frames. See [motion and continuity](references/motion.md) for a transition study and checks for hands, faces, moving objects and cameras. Compare the same moment before and after the change.
+
+## Establish a direction for this project
+
+In one sentence, name the viewer, what they should understand or want, and what they will see happen. Identify a genuine action, shape or material from the project that could carry the story between shots. Describe how it moves and comes to rest. A paper edge can curl under tension. A machined part can snap to a stop. A single preset would lose that difference.
+
+Use the project's own palette, spacing, type, language, sound and authorized artwork. Study examples for timing and staging. Leave their marks, characters, tracks and visual identity in their source projects. Keep brand decisions in project files so another film can use the same engine with a different look.
+
+## Direct the sequence
+
+1. For a new film, write a timed shot list with exact visible copy, framing, visible change, outgoing pose, next shot and optional sound cue. Work backward from a clear last image. Set the duration from the action, reading time and delivery channel.
+2. Block the main poses on a contact sheet. Check the viewing order at the intended display size. Give a new idea and a new line of text separate moments to land when they compete for attention.
+3. Animate the hardest transition first. Review a short moving excerpt including the approach and recovery. Confirm screen direction, scale, contact and eye line before expanding the sequence.
+4. Time motion from absolute seconds and shot-local offsets. Derive related drawings from shared geometry and cue times. Draw any frame independently. Keep language strings and audio cues separate from drawing code. Recompose for each aspect ratio and retime each translation where needed.
+5. Watch the encoded result muted, then with any intended sound. Inspect the first and last frames, reading holds, contacts and cuts. Correct the source of a defect and render the affected interval again. Technical checks cannot judge pose, meaning or legibility.
+
+## Hand off
+
+Link the requested outputs and distinguish completed checks from anything still unverified. For a reusable production, record the commands, versions, asset provenance and sound decisions needed to reproduce it. Keep private recordings, account data and credentials out of public examples. Publish, upload or invoke a live production queue only when the user has authorized that action.

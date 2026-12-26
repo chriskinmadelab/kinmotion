@@ -1,0 +1,42 @@
+{
+  "name": "kinmotion",
+  "version": "0.1.0",
+  "description": "Motion design for agents. Draw a film in JavaScript, render it locally and review the result.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "kinmotion": "./bin/kinmotion.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./motion": "./src/motion.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "docs",
+    "examples",
+    "vendor",
+    "README.md",
+    "LICENSE",
+    "package-lock.json"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node bin/kinmotion.mjs render examples/signal/film.mjs",
+    "sheet": "node bin/kinmotion.mjs sheet examples/signal/film.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "fflate": "0.8.2",
+    "wawoff2": "2.0.1"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/win32-x64": "4.1.0"
+  }
+}
