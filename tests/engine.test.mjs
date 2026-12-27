@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs'
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync, readdirSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { execFileSync } from 'node:child_process'
 import { unzipSync } from 'fflate'
-import {ffmpeg} from '../src/video.mjs'
+import {ffmpeg,videoDimensions} from '../src/video.mjs'
 import { project, drawFrame, arc, ease, iris, sheet, render, frame, check, archive, compare } from '../src/index.mjs'
 
 const cli=resolve('bin/kinmotion.mjs')
@@ -55,6 +55,12 @@ test('formats, times and paths are validated', async t=>{
   assert.ok(existsSync(await sheet(demo,{...opts,markers:[.2,1.3,4]})))
 })
 
+test('video dimensions ignore FFmpeg hexadecimal stream and codec tags',()=>{
+  assert.deepEqual(videoDimensions('Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 30 fps'),[1920,1080])
+  assert.deepEqual(videoDimensions('Stream #0:0: Video: h264, yuv420p, 320x180, 30 fps'),[320,180])
+  assert.deepEqual(videoDimensions('Stream #0:0: Video: h264 (avc1 / 0x1234), yuv420p, 30 fps'),[])
+})
+
 test('parallel encoding is ordered, clips use source time, audio is optional', async t=>{
   const out=folder(t)
   const opts={out,width:320,height:180,from:.9,to:1.5}
@@ -89,14 +95,62 @@ test('archive takes only declared local files',async t=>{
   await assert.rejects(archive(unsafe,{out}),/Unsafe archive/)
 })
 
-test('failed frames terminate workers without replacing the master',async t=>{
+test('failed frames terminate workers without replacing the master', {timeout:10000}, async t=>{
   const out=folder(t)
   const input=join(out,'bad.mjs')
-  writeFileSync(input,"export default {id:'bad',duration:1,draw(){throw Error('Missing layer')}}")
   const master=join(out,'bad-en-320x180-30fps.mp4')
   writeFileSync(master,'original')
-  await assert.rejects(render(input,{out,width:320,height:180,workers:2}),/Missing layer/)
-  assert.equal(readFileSync(master,'utf8'),'original')
+  for (const failAt of [0,3]) {
+    const entry=input.replace('.mjs',failAt+'.mjs')
+    writeFileSync(entry,`export default {id:'bad',duration:1,draw({frame}){if(frame>=${failAt})throw Error('Missing layer')}}`)
+    await assert.rejects(render(entry,{out,width:320,height:180,workers:failAt===0?2:1}),/Missing layer/)
+    assert.equal(readFileSync(master,'utf8'),'original')
+    assert.ok(!readdirSync(out).some(name=>name.startsWith('.kinmotion-')))
+  }
+})
+
+test('failed frame stops an encoder that ignores SIGTERM and does not read input', {skip:process.platform==='win32'}, t=>{
+  const out=folder(t)
+  const encoder=join(out,'encoder')
+  const ready=join(out,'encoder.pid')
+  const input=join(out,'bad.mjs')
+  const master=join(out,'bad-en-320x180-30fps.mp4')
+  writeFileSync(master,'original')
+  // An isolated encoder stand-in: the PID is published only after the
+  // SIGTERM handler is installed and the partial output has been created.
+  writeFileSync(encoder,`#!/usr/bin/env node
+const fs=require('node:fs')
+process.on('SIGTERM',()=>{})
+fs.writeFileSync(process.argv.at(-1),'partial')
+fs.writeFileSync(${JSON.stringify(ready)},String(process.pid))
+setInterval(()=>{},1000)
+`,{mode:0o755})
+  writeFileSync(input,`import {existsSync} from 'node:fs'
+export default {id:'bad',duration:1,async draw({frame}){
+  while(!existsSync(${JSON.stringify(ready)})) await new Promise(r=>setTimeout(r,5))
+  if(frame>0) throw Error('Missing layer')
+}}
+`)
+  const run=`import assert from 'node:assert/strict'
+import {render} from './src/index.mjs'
+await assert.rejects(render(${JSON.stringify(input)},{out:${JSON.stringify(out)},width:320,height:180,workers:1}),/Missing layer/)
+`
+  let encoderExited=false
+  try {
+    // A parent-owned deadline prevents regressions from hanging the suite.
+    execFileSync(process.execPath,['--input-type=module','-e',run],{
+      env:{...process.env,FFMPEG:encoder},stdio:'pipe',timeout:10000,killSignal:'SIGKILL'
+    })
+    const pid=Number(readFileSync(ready,'utf8'))
+    assert.throws(()=>process.kill(pid,0),{code:'ESRCH'})
+    encoderExited=true
+    assert.equal(readFileSync(master,'utf8'),'original')
+    assert.ok(!readdirSync(out).some(name=>name.startsWith('.kinmotion-')))
+  } finally {
+    if (!encoderExited && existsSync(ready)) {
+      try {process.kill(Number(readFileSync(ready,'utf8')),'SIGKILL')} catch(e) {if(e.code!=='ESRCH') throw e}
+    }
+  }
 })
 
 test('skill installation is opt-in and its launcher is usable',t=>{

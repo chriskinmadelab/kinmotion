@@ -1,0 +1,59 @@
+name: Linux and macOS checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }} / Node 24
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Ensure FFmpeg
+        shell: bash
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+            if [[ "$RUNNER_OS" == "Linux" ]]; then
+              sudo apt-get update
+              sudo apt-get install -y ffmpeg
+            else
+              brew install ffmpeg
+            fi
+          fi
+          uname -sm
+          node --version
+          npm --version
+          ffmpeg -version
+          ffprobe -version
+          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/kinmotion-encoders.txt"
+          grep -E '[[:space:]]libx264[[:space:]]' "$RUNNER_TEMP/kinmotion-encoders.txt"
+          grep -E '[[:space:]]aac[[:space:]]' "$RUNNER_TEMP/kinmotion-encoders.txt"
+      - name: Setup and verify
+        run: |
+          npm run setup
+          npm run doctor
+      - name: Render and inspect Signal
+        run: |
+          npm run sheet
+          npm run demo
+          node bin/kinmotion.mjs check out/signal-en-1920x1080-30fps.mp4 --width 1920 --height 1080 --fps 30 --duration 10
+      - name: Run test suite
+        run: npm test
