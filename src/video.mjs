@@ -43,11 +43,26 @@ async function pipeline(p,spec,first,count,limit,args) {
   let failure=null, stopped=false, log=''
   const child=spawn(ffmpeg(),args,{windowsHide:true,stdio:['pipe','ignore','pipe']})
   const finished=new Promise(done=>child.once('close',done))
+  let stopping=false, killTimer
+  // FFmpeg can catch SIGTERM while blocked reading raw frames. Close the input
+  // pipe first, then escalate if it still has not exited.
+  function stopEncoder() {
+    if (stopping) return
+    stopping=true
+    child.stdin.destroy()
+    if (child.exitCode!==null || child.signalCode!==null) return
+    child.kill()
+    killTimer=setTimeout(()=>{
+      if (child.exitCode===null && child.signalCode===null) child.kill('SIGKILL')
+    },1000)
+    killTimer.unref()
+  }
+  child.once('close',()=>clearTimeout(killTimer))
   const fail=err=>{
     if (failure || stopped) return
     failure=err
     for (const slot of slots) slot.deliver?.(null)
-    if (child.exitCode===null) child.kill()
+    stopEncoder()
   }
   child.on('error',fail)
   child.stderr.on('data',data=>{log=(log+data).slice(-4096)})
@@ -79,10 +94,10 @@ async function pipeline(p,spec,first,count,limit,args) {
     await finished
     if (failure) throw failure
   } catch (e) {
-    throw Error([e.message,log.trim()].filter(Boolean).join('\n'))
+    throw Error([(failure ?? e).message,log.trim()].filter(Boolean).join('\n'))
   } finally {
     stopped=true
-    if (child.exitCode===null) child.kill()
+    if (child.exitCode===null && child.signalCode===null) stopEncoder()
     await Promise.all([finished,...slots.map(s=>s.worker.terminate())])
   }
 }
