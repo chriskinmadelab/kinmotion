@@ -5,7 +5,7 @@ import { resolve, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { execFileSync } from 'node:child_process'
 import { unzipSync } from 'fflate'
-import {ffmpeg} from '../src/video.mjs'
+import {ffmpeg,videoDimensions} from '../src/video.mjs'
 import { project, drawFrame, arc, ease, iris, sheet, render, frame, check, archive, compare } from '../src/index.mjs'
 
 const cli=resolve('bin/kinmotion.mjs')
@@ -53,6 +53,12 @@ test('formats, times and paths are validated', async t=>{
   const opts={out,width:320,height:180}
   assert.ok(existsSync(await frame(demo,{...opts,at:6.33})))
   assert.ok(existsSync(await sheet(demo,{...opts,markers:[.2,1.3,4]})))
+})
+
+test('video dimensions ignore FFmpeg hexadecimal stream and codec tags',()=>{
+  assert.deepEqual(videoDimensions('Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 30 fps'),[1920,1080])
+  assert.deepEqual(videoDimensions('Stream #0:0: Video: h264, yuv420p, 320x180, 30 fps'),[320,180])
+  assert.deepEqual(videoDimensions('Stream #0:0: Video: h264 (avc1 / 0x1234), yuv420p, 30 fps'),[])
 })
 
 test('parallel encoding is ordered, clips use source time, audio is optional', async t=>{
