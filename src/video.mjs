@@ -112,6 +112,12 @@ export async function render(entry,options={}) {
   } finally { rmSync(part,{force:true}) }
 }
 
+// Dimensions are whitespace-delimited positive values, not the 0x... codec tag.
+export function videoDimensions(video) {
+  const [,width,height]=video.match(/(?:^|\s)([1-9]\d{0,4})x([1-9]\d{0,4})(?=\s|,|$)/) ?? []
+  return width && height ? [Number(width),Number(height)] : []
+}
+
 export function check(file,options={}) {
   const r=spawnSync(ffmpeg(),['-nostdin','-hide_banner','-nostats','-xerror','-i',resolve(file),
     '-map','0:v:0','-map','0:a:0?','-f','null','-'],{windowsHide:true,encoding:'utf8',maxBuffer:8e6})
@@ -122,9 +128,9 @@ export function check(file,options={}) {
   const audio=lines.find(x=>x.includes('Audio:')) ?? ''
   const frames=Number(r.stderr.match(/frame=\s*(\d+)/)?.[1])
   const fps=Number(video.match(/([\d.]+) fps/)?.[1])
-  const [,width,height]=video.match(/\b(\d{1,5})x(\d{1,5})\b/) ?? []
+  const [width,height]=videoDimensions(video)
   if (!frames || !fps || !width) throw Error('Unable to verify video properties')
-  const report={width:Number(width),height:Number(height),frames,fps,duration:frames/fps,
+  const report={width,height,frames,fps,duration:frames/fps,
     video:video.split('Video: ')[1], audio:audio.split('Audio: ')[1] ?? null}
   for(const key of ['width','height','fps','duration']) {
     if (options[key]!==undefined && Math.abs(report[key]-positiveNumber(options[key]))>1e-5)
