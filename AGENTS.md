@@ -12,7 +12,7 @@ If the user gives you this GitHub link and asks to install Kinmotion or create a
 
 ## Production
 
-Follow the skill for direction, animation, multiformat composition and review. Use the user's approved identity and sources. The demo is a technical test. Deliver the requested film separately. Keep media local unless the user authorizes publication.
+Follow the skill for direction, animation, multiformat composition and review. Use the user's approved identity and sources. For new audio, default to Sound when available. For requested ElevenLabs narration, follow the [local audio workflow](skills/kinmotion/references/production.md#voices-and-sound). The demo is a technical test. Deliver the requested film separately. Keep media local unless the user authorizes publication.
 
 ## Repository development
 

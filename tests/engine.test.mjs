@@ -82,6 +82,26 @@ test('parallel encoding is ordered, clips use source time, audio is optional', a
   assert.ok(existsSync(viewer))
 })
 
+test('language selects one local mix and the kit includes every declared mix',async t=>{
+  const dir=folder(t)
+  const entry=join(dir,'film.mjs')
+  writeFileSync(entry,`export default {
+    id:'voices', duration:1, draw(){},
+    audio:{en:'mix-en.wav',fr:'mix-fr.wav'}
+  }`)
+  // Use two distinct local excerpts of the bundled foley. No provider is needed.
+  for(const [lang,start] of [['en','0'],['fr','1']]){
+    const file=join(dir,'mix-'+lang+'.wav')
+    execFileSync(ffmpeg(),['-v','error','-ss',start,'-i','examples/signal/signal.wav','-t','1',file])
+    assert.equal((await project(entry,{lang})).track,file)
+  }
+  await assert.rejects(project(entry,{lang:'es'}),/Missing audio for es/)
+  const zip=unzipSync(readFileSync(await archive(entry,{out:dir,lang:'fr'})))
+  for(const name of ['mix-en.wav','mix-fr.wav']){
+    assert.deepEqual(Buffer.from(zip['kit/examples/project/'+name]),readFileSync(join(dir,name)))
+  }
+})
+
 test('archive takes only declared local files',async t=>{
   const out=folder(t)
   const entry=invoke('init',out)

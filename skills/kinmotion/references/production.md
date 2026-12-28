@@ -18,9 +18,32 @@ kinmotion preview study/film.mjs --from 0.7 --to 2.2 --out out/test
 
 Use markers in seconds, including the moment just before a contact and the first settled pose. Pick an output directory per version to preserve the previous cut.
 
-The film module exports a default object with `id`, `title`, `width`, `height`, `duration` in seconds, `fps`, `markers` and `draw({ctx, t, width, height, frame, fps, duration, lang})`. For an approved mix, set `audio` to a file relative to the film module such as `'mix.wav'` or a map like `{ en: 'mix-en.wav', es: 'mix-es.wav' }`. Use the passed dimensions to compose each frame. Choose even dimensions and a whole number of frames. Keep the final pose readable before the end time. At 30 fps a three-second cut ends on frame 89.
+The film module exports a default object with `id`, `title`, `width`, `height`, `duration` in seconds, `fps`, `markers` and `draw({ctx, t, width, height, frame, fps, duration, lang})`. Use the passed dimensions to compose each frame. Choose even dimensions and a whole number of frames. Keep the final pose readable before the end time. At 30 fps a three-second cut ends on frame 89.
 
 Keep particle positions, noise and texture independent of render order. Use a seed per object and derive changes from time. Avoid state accumulated by the previous frame. Precompute expensive immutable assets once per worker. Pin fonts with their licenses and check actual glyph widths, especially after translation.
+
+## Voices and sound
+
+Choose a source for each track. Preserve approved takes and intentional silence. For new narration, original music and effects, use **Sound** (`audiogen:generate-audio`) by default when available. If it is unavailable, tell the user which track is missing. You can keep working with local recordings or a silent preview. A request for an ElevenLabs voice leaves the other tracks unchanged.
+
+### Optional ElevenLabs narration
+
+1. **Start with a file if you have one.** An approved local take needs no login. For a new take, use the user's own ElevenLabs account only when authorized. Confirm the script can be sent there and that any credit use is within scope. Kinmotion does not provide a key, account or API client.
+2. **Audition a sentence.** Include a name or acronym and listen at normal speed. Compare voices at similar levels. Keep pronunciation hints in the synthesis script and the public spelling in captions. For a correction, replace only the affected phrase.
+3. **Save the take locally.** In ElevenLabs Text to Speech, [download the audio](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-i-download-generated-files-from-text-to-speech) as WAV or MP3. If the agent cannot use the site, ask for the exported file. Keep credentials out of prompts, code, logs and archives.
+4. **Check rights before delivery.** The ElevenLabs free plan excludes commercial use. For a commercial release, generate the take under terms that cover the intended use. Check [current licensing and attribution terms](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform). Record any restrictions alongside the take.
+
+### Attach the finished mix
+
+Use the project's audio tools to mix the selected voice, music and effects from time zero. If the voice is the only track, a timed recording can be the entire mix. Keep one local file per language beside the scene or in a subfolder. Add this property to the film's default export, using paths relative to `film.mjs`.
+
+```js
+audio: { en: 'audio/mix-en.wav', fr: 'audio/mix-fr.wav' },
+```
+
+Render with `kinmotion render study/film.mjs --lang fr` or `--lang en`. For one mix shared by all cuts, use `audio: 'audio/mix.wav'`. Omit `audio` for silence. Rendering reuses the saved file without contacting a voice service. Check the last word in the export because the renderer trims audio to the film duration.
+
+**Before sharing a source kit**, check every language. The archive includes every file declared in `audio`, even when you render only one language. Keep private takes and mixes out of public kits.
 
 ## Time sound and text
 

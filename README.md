@@ -16,6 +16,18 @@ Use an agent with terminal, file and network access. [Agents start here](AGENTS.
 
 “Turn this dot into a rocket.” We used Kinmotion to make its own launch film. The red dot becomes a porthole, one line of code speeds up the flight, and the scene unfolds in three formats.
 
+## Voices and sound
+
+**Sound is the agent’s default** for new narration, music and effects when the agent has access to it. An approved recording, a project voice or a request for silence takes priority. You can render locally with your own files even if your agent has no audio tools.
+
+**ElevenLabs is optional for narration.** Ask your agent to use a recording you supply or generate one in your own ElevenLabs account. Your account covers any credits used. Kinmotion imports the finished audio file. It has no built-in ElevenLabs API client, shared key or subscription.
+
+> Use Sound for the music and effects. Use my ElevenLabs account for the English voice only. Let me hear one sentence before generating the full narration.
+
+> Garde Sound pour la musique et les bruitages. Pour la voix française, utilise mon fichier ElevenLabs et recale les sous-titres sur ma prise.
+
+Save each mix once and reuse it for local renders. [See the voice workflow, usage rights and multilingual example](skills/kinmotion/references/production.md#voices-and-sound).
+
 ## Render your first film
 
 Use Node.js 22.18+ and npm. Windows x64 gets an FFmpeg binary through npm. On macOS, Linux and other architectures, install FFmpeg with libx264 and AAC on your PATH, or set `FFMPEG` to its executable. The normal renderer needs no account, model, Python, API key or remote service.
@@ -57,6 +69,8 @@ Copied only the skill folder? Run `node scripts/setup.mjs` **from that folder**.
 
 Keep the checkout in place. Codex uses `$CODEX_HOME/skills/kinmotion` or `~/.codex/skills/kinmotion`. Setup preserves existing skills and local edits. See the [first-run guide](skills/kinmotion/references/setup.md) for missing tools, offline use and recovery.
 
+If you already installed the skill, updating the checkout leaves the installed copy in place. Ask your agent to compare it with [the current skill folder](skills/kinmotion), back it up and merge the new instructions while preserving your local settings.
+
 Try asking your agent
 
 > Make a six-second film for this project. Find one detail in our product that can carry the story into the last frame. Show me a contact sheet and a short test of the hardest transition before rendering. Keep the brand files here.
@@ -81,6 +95,7 @@ All commands accept absolute input paths. Render outputs use `out/` under your c
 
 | Need | Start here |
 | --- | --- |
+| Pick Sound, import an ElevenLabs voice or use local audio | [Voices and sound](skills/kinmotion/references/production.md#voices-and-sound) |
 | Understand timing, layouts, audio, workers and archives | [Film API](docs/film.md) |
 | Write a storyboard or fix a moving hand | [Motion and continuity](skills/kinmotion/references/motion.md) |
 | Compare cuts, rehearse copy or inspect an encoded movie | [Review guide](docs/review.md) |

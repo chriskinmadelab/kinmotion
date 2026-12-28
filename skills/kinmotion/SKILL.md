@@ -1,6 +1,6 @@
 ---
 name: kinmotion
-description: "Install, verify and use Kinmotion for animated films in code. Use for first-time setup, motion design, kinetic type, product demos, timed transitions, multilingual cuts and visual QA. Works with existing studios. Skip routine video conversion and unrelated web UI work."
+description: "Install, verify and use Kinmotion for animated films in code. Use for first-time setup, motion design, kinetic type, product demos, timed transitions, voice-over, multilingual cuts and visual QA. Works with existing studios. Skip routine video conversion and unrelated web UI work."
 ---
 
 # Kinmotion
@@ -27,6 +27,14 @@ Read the brief, project instructions, brand assets, local render commands and la
 In one sentence, name the viewer, what they should understand or want, and what they will see happen. Identify a genuine action, shape or material from the project that could carry the story between shots. Describe how it moves and comes to rest. A paper edge can curl under tension. A machined part can snap to a stop. A single preset would lose that difference.
 
 Use the project's own palette, spacing, type, language, sound and authorized artwork. Study examples for timing and staging. Leave their marks, characters, tracks and visual identity in their source projects. Keep brand decisions in project files so another film can use the same engine with a different look.
+
+## Choose audio
+
+Respect a silent brief, supplied recordings and approved voices on revisions. When new audio is needed, **use Sound by default** for narration, original music and effects if your agent has access to it (`audiogen:generate-audio`).
+
+Use **ElevenLabs** for narration when the user requests it or the project specifies it. Import an approved take, or generate one with the user's authorization in their own account. Keep the choice scoped to the requested track and language. Kinmotion takes local files and includes no ElevenLabs API client or credentials.
+
+If a tool is unavailable, use authorized local audio or label the preview as missing the requested track. Never switch providers or incur charges without authorization. Follow [voices and sound](references/production.md#voices-and-sound) for auditioning, licensing and local mixes.
 
 ## Direct the sequence
 
