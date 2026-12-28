@@ -2,6 +2,8 @@
 
 **Motion design for agents.** Write a scene in JavaScript, draw any frame at any time and export a local MP4. Bring your own art direction, type, characters and sound.
 
+[Made by Chris from Kinmade Lab](https://kinmadelab.com/builders/chris)
+
 ## Give this link to your agent
 
 > Install Kinmotion from https://github.com/chriskinmadelab/kinmotion and verify it on my machine. Then make a short film from my brief using my project's style.
